@@ -10,6 +10,9 @@ import (
 
 	"github.com/aswinjithkukku/product-inventory-api/internal/config"
 	"github.com/aswinjithkukku/product-inventory-api/internal/database"
+	"github.com/aswinjithkukku/product-inventory-api/internal/handler"
+	"github.com/aswinjithkukku/product-inventory-api/internal/router"
+	"github.com/aswinjithkukku/product-inventory-api/internal/service"
 	"go.uber.org/zap"
 )
 
@@ -27,9 +30,19 @@ func main() {
 	}
 	defer db.Close()
 
+	// Initialize Service
+	productService := service.NewProductService(db.Client)
+
+	// Initialize Handler
+	productHandler := handler.NewProductHandler(productService)
+
+	// Initialize Router
+	r := router.NewRouter(productHandler, logger)
+	engine := r.Setup()
+
 	srv := &http.Server{
 		Addr:         cfg.Server.Host + ":" + cfg.Server.Port,
-		Handler:      nil,
+		Handler:      engine,
 		ReadTimeout:  15 * time.Second,
 		WriteTimeout: 15 * time.Second,
 		IdleTimeout:  60 * time.Second,
