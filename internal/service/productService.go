@@ -1,6 +1,8 @@
 package service
 
 import (
+	"context"
+
 	"github.com/aswinjithkukku/product-inventory-api/ent"
 )
 
@@ -14,5 +16,21 @@ func NewProductService(client *ent.Client) *ProductService {
 	}
 }
 
-// Create.
-// func (s *ProductService) create(ctx context.Context, input CreateProductInput){}
+// Create Product.
+type CreateProductInput struct {
+	Name        string
+	Description string
+	Price       float64
+	Stock       int
+	SKU         string
+}
+
+func (s *ProductService) Create(ctx context.Context, input CreateProductInput) (*ent.Product, error) {
+	return s.client.Product.Create().
+		SetName(input.Name).
+		SetDescription(input.Description).
+		SetPrice(input.Price).
+		SetStock(input.Stock).
+		SetSku(input.SKU).
+		Save(ctx)
+}
