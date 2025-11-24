@@ -4,6 +4,7 @@ import (
 	"context"
 
 	"github.com/aswinjithkukku/product-inventory-api/ent"
+	"github.com/aswinjithkukku/product-inventory-api/ent/product"
 )
 
 type ProductService struct {
@@ -33,4 +34,21 @@ func (s *ProductService) Create(ctx context.Context, input CreateProductInput) (
 		SetStock(input.Stock).
 		SetSku(input.SKU).
 		Save(ctx)
+}
+
+// Get single product - By ID.
+func (s *ProductService) GetByID(ctx context.Context, id int) (*ent.Product, error) {
+	return s.client.Product.Query().
+		Where(product.ID(id)).
+		Only(ctx)
+}
+
+// Get List of product - Paginated.
+func (s *ProductService) List(ctx context.Context, offset, limit int) ([]*ent.Product, error) {
+	return s.client.Product.Query().
+		Where(product.IsActive(true)).
+		Offset(offset).
+		Limit(limit).
+		Order(ent.Desc(product.FieldCreatedAt)).
+		All(ctx)
 }

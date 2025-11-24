@@ -31,9 +31,15 @@ func (r *Router) Setup() *gin.Engine {
 		})
 	})
 
-	// v1 := r.engine.Group("/api/v1")
-	// {
-	// }
+	v1 := r.engine.Group("/api/v1")
+	{
+		products := v1.Group("/products")
+		{
+			products.POST("", r.productHandler.CreateProduct)
+			// products.GET("", r.productHandler.ListProducts)
+			// products.GET("/:id", r.productHandler.GetProduct)
+		}
+	}
 
 	return r.engine
 }
