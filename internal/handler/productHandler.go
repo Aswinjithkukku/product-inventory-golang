@@ -2,6 +2,7 @@ package handler
 
 import (
 	"net/http"
+	"strconv"
 
 	"github.com/aswinjithkukku/product-inventory-api/internal/service"
 	"github.com/aswinjithkukku/product-inventory-api/package/response"
@@ -43,3 +44,38 @@ func (h *ProductHandler) CreateProduct(c *gin.Context) {
 	response.Success(c, http.StatusCreated, "Product Created Successfully.", product)
 
 }
+
+// GetProduct godoc
+// @Summary Get a product
+// @Description Get product by ID
+// @Tags products
+// @Produce json
+// @Param id path int true "Product ID"
+// @Success 200 {object} ent.Product
+// @Failure 404 {object} response.ErrorResponse
+// @Router /products/{id} [get]
+func (h *ProductHandler) GetProduct(c *gin.Context) {
+	id, err := strconv.Atoi(c.Param("id"))
+	if err != nil {
+		response.Error(c, http.StatusBadRequest, "Invalid product ID", err)
+		return
+	}
+
+	product, err := h.service.GetByID(c.Request.Context(), id)
+
+	if err != nil {
+		response.Error(c, http.StatusNotFound, "Product not found", err)
+		return
+	}
+	response.Success(c, http.StatusOK, "Product retrieved successfully", product)
+}
+
+// ListProducts godoc
+// @Summary List products
+// @Description Get list of products with pagination
+// @Tags products
+// @Produce json
+// @Param page query int false "Page number" default(1)
+// @Param limit query int false "Items per page" default(10)
+// @Success 200 {array} ent.Product
+// @Router /products [get]
