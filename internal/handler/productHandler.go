@@ -107,3 +107,63 @@ func (h *ProductHandler) ListProduct(c *gin.Context) {
 // @Param product body service.UpdateProductInput true "Product data"
 // @Success 200 {object} ent.Product
 // @Router /products/{id} [patch]
+func (h *ProductHandler) UpdateProduct(c *gin.Context) {
+	id, err := strconv.Atoi(c.Param("id"))
+	if err != nil {
+		response.Error(c, http.StatusBadRequest, "Invalid product ID", err)
+		return
+	}
+
+	var input service.UpdateProductInput
+	if err := c.ShouldBindJSON(&input); err != nil {
+		response.Error(c, http.StatusBadRequest, "Invalid input", err)
+		return
+	}
+
+	product, err := h.service.Update(c.Request.Context(), id, input)
+	if err != nil {
+		response.Error(c, http.StatusInternalServerError, "Failed to update product", err)
+		return
+	}
+
+	response.Success(c, http.StatusOK, "Product updated successfully", product)
+}
+
+// DeleteProduct godoc
+// @Summary Delete a product
+// @Description Soft delete product by ID
+// @Tags products
+// @Param id path int true "Product ID"
+// @Success 204
+// @Router /products/{id} [delete]
+func (h *ProductHandler) DeleteProduct(c *gin.Context) {
+	id, err := strconv.Atoi(c.Param("id"))
+	if err != nil {
+		response.Error(c, http.StatusBadRequest, "Invalid product ID", err)
+		return
+	}
+
+	if err := h.service.Delete(c.Request.Context(), id); err != nil {
+		response.Error(c, http.StatusInternalServerError, "Failed to delete product", err)
+		return
+	}
+
+	c.Status(http.StatusNoContent)
+}
+
+// BulkCreateProducts - Advanced endpoint
+func (h *ProductHandler) BulkCreateProducts(c *gin.Context) {
+	var inputs []service.CreateProductInput
+	if err := c.ShouldBindJSON(&inputs); err != nil {
+		response.Error(c, http.StatusBadRequest, "Invalid input", err)
+		return
+	}
+
+	products, err := h.service.BulkCreate(c.Request.Context(), inputs)
+	if err != nil {
+		response.Error(c, http.StatusInternalServerError, "Bulk create failed", err)
+		return
+	}
+
+	response.Success(c, http.StatusCreated, "Products created successfully", products)
+}
