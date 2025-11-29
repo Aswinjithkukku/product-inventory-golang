@@ -32,12 +32,14 @@ func main() {
 
 	// Initialize Service
 	productService := service.NewProductService(db.Client)
+	orderService := service.NewOrderService(db.Client)
 
 	// Initialize Handler
 	productHandler := handler.NewProductHandler(productService)
+	orderHandler := handler.NewOrderHandler(orderService)
 
 	// Initialize Router
-	r := router.NewRouter(productHandler, logger)
+	r := router.NewRouter(productHandler, orderHandler, logger)
 	engine := r.Setup()
 
 	srv := &http.Server{
