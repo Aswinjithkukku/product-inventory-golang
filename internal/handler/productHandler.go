@@ -79,3 +79,31 @@ func (h *ProductHandler) GetProduct(c *gin.Context) {
 // @Param limit query int false "Items per page" default(10)
 // @Success 200 {array} ent.Product
 // @Router /products [get]
+func (h *ProductHandler) ListProduct(c *gin.Context) {
+	page, _ := strconv.Atoi(c.DefaultQuery("page", "1"))
+	limit, _ := strconv.Atoi(c.DefaultQuery("limit", "10"))
+
+	offset := (page - 1) * limit
+
+	products, err := h.service.List(c.Request.Context(), offset, limit)
+	if err != nil {
+		response.Error(c, http.StatusInternalServerError, "Failed to list products", err)
+		return
+	}
+	response.Success(c, http.StatusOK, "Products retrieved successfully", gin.H{
+		"products": products,
+		"page":     page,
+		"limit":    limit,
+	})
+}
+
+// UpdateProduct godoc
+// @Summary Update a product
+// @Description Update product by ID (PATCH - partial update)
+// @Tags products
+// @Accept json
+// @Produce json
+// @Param id path int true "Product ID"
+// @Param product body service.UpdateProductInput true "Product data"
+// @Success 200 {object} ent.Product
+// @Router /products/{id} [patch]
