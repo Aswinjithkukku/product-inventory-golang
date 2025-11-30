@@ -148,7 +148,7 @@ func (h *ProductHandler) DeleteProduct(c *gin.Context) {
 		return
 	}
 
-	c.Status(http.StatusNoContent)
+	response.Success(c, http.StatusNoContent, "Product deleted successfully", nil)
 }
 
 // BulkCreateProducts - Advanced endpoint

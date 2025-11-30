@@ -11,12 +11,14 @@ import (
 )
 
 type OrderService struct {
-	client *ent.Client
+	client         *ent.Client
+	productService *ProductService
 }
 
-func NewOrderService(client *ent.Client) *OrderService {
+func NewOrderService(client *ent.Client, productService *ProductService) *OrderService {
 	return &OrderService{
-		client: client,
+		client:         client,
+		productService: productService,
 	}
 }
 
@@ -74,6 +76,7 @@ func (s *OrderService) CreateOrder(ctx context.Context, input CreateOrderInput) 
 		prod, err := tx.Product.
 			Query().
 			Where(product.ID(item.ProductID)).
+			ForUpdate().
 			Only(ctx)
 		if err != nil {
 			return nil, rollback(tx, fmt.Errorf("getting product %d: %w", item.ProductID, err))
@@ -288,7 +291,7 @@ func generateOrderNumber() string {
 	return fmt.Sprintf("ORD-%d", time.Now().Unix())
 }
 
-// Helper function for rollback
+// Helper function for rollback (reused from product_service)
 // func rollback(tx *ent.Tx, err error) error {
 //     if rerr := tx.Rollback(); rerr != nil {
 //         err = fmt.Errorf("%w: rolling back transaction: %v", err, rerr)

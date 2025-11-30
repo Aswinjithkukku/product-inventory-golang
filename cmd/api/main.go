@@ -32,7 +32,7 @@ func main() {
 
 	// Initialize Service
 	productService := service.NewProductService(db.Client)
-	orderService := service.NewOrderService(db.Client)
+	orderService := service.NewOrderService(db.Client, productService)
 
 	// Initialize Handler
 	productHandler := handler.NewProductHandler(productService)
