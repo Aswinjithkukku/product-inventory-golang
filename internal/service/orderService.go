@@ -272,29 +272,20 @@ func (s *OrderService) ProcessOrderAsync(ctx context.Context, orderID int) <-cha
 
 // Helper functions for async processing
 func (s *OrderService) validateOrder(ctx context.Context, orderID int) error {
-	time.Sleep(100 * time.Millisecond) // Simulate work
+	time.Sleep(100 * time.Millisecond)
 	return nil
 }
 
 func (s *OrderService) processPayment(ctx context.Context, orderID int) error {
-	time.Sleep(200 * time.Millisecond) // Simulate payment processing
+	time.Sleep(200 * time.Millisecond)
 	return nil
 }
 
 func (s *OrderService) notifyCustomer(ctx context.Context, orderID int) error {
-	time.Sleep(50 * time.Millisecond) // Simulate notification
+	time.Sleep(50 * time.Millisecond)
 	return nil
 }
 
-// Helper function to generate order number
 func generateOrderNumber() string {
 	return fmt.Sprintf("ORD-%d", time.Now().Unix())
 }
-
-// Helper function for rollback (reused from product_service)
-// func rollback(tx *ent.Tx, err error) error {
-//     if rerr := tx.Rollback(); rerr != nil {
-//         err = fmt.Errorf("%w: rolling back transaction: %v", err, rerr)
-//     }
-//     return err
-// }
