@@ -66,6 +66,8 @@ var (
 	OrderNumberValidator func(string) error
 	// CustomerEmailValidator is a validator for the "customer_email" field. It is called by the builders before save.
 	CustomerEmailValidator func(string) error
+	// DefaultTotalAmount holds the default value on creation for the "total_amount" field.
+	DefaultTotalAmount float64
 	// TotalAmountValidator is a validator for the "total_amount" field. It is called by the builders before save.
 	TotalAmountValidator func(float64) error
 	// DefaultCreatedAt holds the default value on creation for the "created_at" field.

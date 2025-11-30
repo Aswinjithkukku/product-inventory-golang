@@ -27,6 +27,8 @@ func init() {
 	order.CustomerEmailValidator = orderDescCustomerEmail.Validators[0].(func(string) error)
 	// orderDescTotalAmount is the schema descriptor for total_amount field.
 	orderDescTotalAmount := orderFields[2].Descriptor()
+	// order.DefaultTotalAmount holds the default value on creation for the total_amount field.
+	order.DefaultTotalAmount = orderDescTotalAmount.Default.(float64)
 	// order.TotalAmountValidator is a validator for the "total_amount" field. It is called by the builders before save.
 	order.TotalAmountValidator = orderDescTotalAmount.Validators[0].(func(float64) error)
 	// orderDescCreatedAt is the schema descriptor for created_at field.

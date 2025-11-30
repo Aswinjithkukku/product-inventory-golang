@@ -39,6 +39,14 @@ func (_c *OrderCreate) SetTotalAmount(v float64) *OrderCreate {
 	return _c
 }
 
+// SetNillableTotalAmount sets the "total_amount" field if the given value is not nil.
+func (_c *OrderCreate) SetNillableTotalAmount(v *float64) *OrderCreate {
+	if v != nil {
+		_c.SetTotalAmount(*v)
+	}
+	return _c
+}
+
 // SetStatus sets the "status" field.
 func (_c *OrderCreate) SetStatus(v order.Status) *OrderCreate {
 	_c.mutation.SetStatus(v)
@@ -131,6 +139,10 @@ func (_c *OrderCreate) ExecX(ctx context.Context) {
 
 // defaults sets the default values of the builder before save.
 func (_c *OrderCreate) defaults() {
+	if _, ok := _c.mutation.TotalAmount(); !ok {
+		v := order.DefaultTotalAmount
+		_c.mutation.SetTotalAmount(v)
+	}
 	if _, ok := _c.mutation.Status(); !ok {
 		v := order.DefaultStatus
 		_c.mutation.SetStatus(v)

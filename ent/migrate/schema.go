@@ -13,7 +13,7 @@ var (
 		{Name: "id", Type: field.TypeInt, Increment: true},
 		{Name: "order_number", Type: field.TypeString, Unique: true},
 		{Name: "customer_email", Type: field.TypeString},
-		{Name: "total_amount", Type: field.TypeFloat64},
+		{Name: "total_amount", Type: field.TypeFloat64, Default: 0},
 		{Name: "status", Type: field.TypeEnum, Enums: []string{"pending", "processing", "completed", "cancelled"}, Default: "pending"},
 		{Name: "created_at", Type: field.TypeTime},
 		{Name: "updated_at", Type: field.TypeTime},
